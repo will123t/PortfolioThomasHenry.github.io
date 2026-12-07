@@ -560,6 +560,118 @@
     footer { position:relative; z-index:2; background:var(--footer-bg); border-top:1px solid var(--border); padding:1.5rem 8rem; display:flex; justify-content:space-between; align-items:center; }
     footer p { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--text-muted); letter-spacing:2px; }
     footer .rog-logo { font-family:'Orbitron',monospace; font-size:0.8rem; color:var(--rouge-vif); letter-spacing:4px; }
+
+    /* ── Menu déroulant ── */
+    nav ul li { position: relative; }
+    .dropdown > a::before { content: '▾'; position: absolute; right: -14px; top: 0; font-size: 0.75rem; color: var(--rouge-vif); }
+    .dropdown > a { padding-right: 2px; }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 18px); left: -1rem;
+      min-width: 240px; list-style: none;
+      background: var(--nav-bg); border: 1px solid var(--rouge); border-top: 2px solid var(--rouge-vif);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0; display: flex; flex-direction: column; gap: 0;
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      z-index: 200;
+    }
+    .dropdown-menu::before { content: ''; position: absolute; top: -20px; left: 0; right: 0; height: 20px; } /* zone tampon survol */
+    nav:not(.dd-off) .dropdown:hover .dropdown-menu, .dropdown.open .dropdown-menu, .dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-menu a {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.65rem 1.1rem; font-size: 0.85rem; letter-spacing: 1.5px; white-space: nowrap;
+    }
+    .dropdown-menu a::after { display: none; }
+    .dropdown-menu a:hover { background: rgba(204,0,0,0.08); color: var(--text); }
+    .dd-dot { width: 7px; height: 7px; transform: rotate(45deg); background: var(--dot, var(--rouge)); flex-shrink: 0; }
+    .dd-sep { height: 1px; background: var(--border); margin: 0.3rem 0; }
+
+    /* Burger (mobile) */
+    .burger { display: none; background: none; border: 1px solid var(--border); width: 40px; height: 36px; cursor: pointer; position: relative; }
+    .burger span, .burger span::before, .burger span::after {
+      position: absolute; left: 50%; width: 20px; height: 2px; background: var(--text); transform: translateX(-50%); transition: all 0.25s; content: '';
+    }
+    .burger span { top: 50%; margin-top: -1px; }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+    nav.menu-open .burger span { background: transparent; }
+    nav.menu-open .burger span::before { top: 0; transform: translateX(-50%) rotate(45deg); }
+    nav.menu-open .burger span::after { top: 0; transform: translateX(-50%) rotate(-45deg); }
+    .nav-right { display: flex; align-items: center; gap: 0.8rem; }
+
+    /* ── Compétences BUT GEII ── */
+    .competences-layout { grid-template-columns: 1fr; gap: 4rem; }
+    .comp-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .comp-intro p { color: var(--text-muted); line-height: 1.7; max-width: 640px; }
+    .comp-intro strong { color: var(--text); }
+    .comp-legend { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .comp-toggle-all {
+      font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; margin-left: 0.5rem; background: transparent; border: 1px solid var(--rouge); color: var(--text); cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); transition: background 0.2s;
+    }
+    .comp-toggle-all:hover { background: rgba(204,0,0,0.1); }
+    .comp-grid { display: flex; flex-direction: column; gap: 0.8rem; }
+    .comp-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--comp);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      transition: border-color 0.25s, box-shadow 0.25s; scroll-margin-top: 90px;
+    }
+    .comp-card:hover, .comp-card.open { border-color: var(--comp); box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+    .comp-card.flash { animation: compFlash 1.2s ease-out; }
+    @keyframes compFlash { 0% { box-shadow: 0 0 0 0 var(--comp); } 40% { box-shadow: 0 0 0 4px var(--comp); } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .comp-head {
+      width: 100%; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1.2rem;
+      padding: 1.1rem 1.4rem; background: linear-gradient(90deg, color-mix(in srgb, var(--comp) 12%, transparent), transparent 60%);
+      border: none; color: var(--text); cursor: pointer; text-align: left;
+    }
+    .comp-name { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .comp-parcours { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 2px; padding: 0.2rem 0.55rem; border: 1px solid var(--comp); color: var(--text); }
+    .comp-meta { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; letter-spacing: 1.5px; color: var(--text-muted); }
+    .comp-chevron { width: 10px; height: 10px; border-right: 2px solid var(--comp); border-bottom: 2px solid var(--comp); transform: rotate(45deg); transition: transform 0.3s; margin: 0 0.3rem 4px; }
+    .comp-card.open .comp-chevron { transform: rotate(-135deg); margin-bottom: -4px; }
+    .comp-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+    .comp-card.open .comp-body { grid-template-rows: 1fr; }
+    .comp-body-inner { overflow: hidden; padding: 0 1.4rem; }
+    .comp-card.open .comp-body-inner { padding-bottom: 1.3rem; }
+    .comp-sub { border-top: 1px solid var(--border); padding: 1rem 0 0.6rem; }
+    .comp-sub-head { display: flex; gap: 0.9rem; align-items: baseline; margin-bottom: 0.6rem; }
+    .comp-sub-id { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.8rem; color: var(--comp); min-width: 3.4rem; flex-shrink: 0; filter: brightness(0.95); }
+    .comp-sub-txt { font-weight: 600; font-size: 1.02rem; line-height: 1.45; color: var(--text); }
+    .ac-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; padding-left: 4.3rem; }
+    .ac-item { display: grid; grid-template-columns: auto auto 1fr; gap: 0.7rem; align-items: baseline; font-size: 0.95rem; color: var(--text-muted); line-height: 1.45; }
+    .ac-code { font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--text); white-space: nowrap; }
+    .ac-year {
+      display: inline-block; font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 1.5px;
+      padding: 0.12rem 0.45rem; border: 1px solid; text-transform: uppercase; white-space: nowrap;
+    }
+    .ac-year.y1 { color: #3fae5a; border-color: #3fae5a; background: rgba(63,174,90,0.1); }
+    .ac-year.y2 { color: #3d8bd9; border-color: #3d8bd9; background: rgba(61,139,217,0.1); }
+    .ac-year.y3 { color: #b46ad6; border-color: #b46ad6; background: rgba(180,106,214,0.1); }
+    .ac-year.yce { color: var(--text-muted); border-color: var(--border); }
+    .comp-projets { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 0.4rem; }
+    .comp-projets-label { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+    .comp-proj {
+      font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border: 1px solid var(--rouge); color: var(--rouge-vif); background: rgba(204,0,0,0.06); cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); transition: background 0.2s;
+    }
+    .comp-proj:hover { background: rgba(204,0,0,0.15); }
+    .comp-proj::after { content: ' →'; }
+    .tools-panel { border-top: 1px solid var(--border); padding-top: 2.5rem; }
+    .tools-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    [data-theme] .tool-card { background: var(--card-bg); }
+    [data-theme] .tool-card:hover { background: var(--bg-3); }
+
+    /* ── Galerie projet + agrandissement ── */
+    .gallery-item { background: var(--card-bg); border: 1px solid var(--border); padding: 0.8rem; transition: border-color 0.2s; }
+    .gallery-item:hover { border-color: var(--rouge); }
+    .gallery-label { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rouge-vif); margin-bottom: 0.6rem; }
+    .gallery-img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .projet-comp { padding: 0 8rem 4rem; background: var(--bg); }
+
     @media (max-width: 900px) {
       section, nav, footer, .projet-hero, .projet-body { padding-left:2rem; padding-right:2rem; }
       #hero { padding:6rem 2rem 4rem; }
@@ -571,6 +683,36 @@
       nav { padding: 0 1rem; }
       .projet-hero-inner { flex-direction: column !important; }
       .projet-hero-inner img { width: 160px !important; margin: 0 auto; }
+      /* Menu mobile */
+      .burger { display: block; }
+      nav > ul {
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 0.5rem 0 1rem;
+        background: var(--bg); border-bottom: 1px solid var(--rouge);
+        max-height: calc(100vh - 64px); overflow-y: auto;
+        display: none;
+      }
+      nav.menu-open > ul { display: flex; }
+      nav > ul > li > a { display: block; padding: 0.8rem 1.5rem; }
+      nav > ul > li > a::after { display: none; }
+      .dropdown > a::before { right: 1.5rem; top: 0.8rem; }
+      .dropdown-menu {
+        position: static; opacity: 1; visibility: visible; transform: none; display: none;
+        border: none; border-left: 2px solid var(--rouge); margin: 0 1.5rem 0.5rem; box-shadow: none; clip-path: none; backdrop-filter: none; background: transparent;
+      }
+      .dropdown-menu::before { display: none; }
+      .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: none; }
+      .dropdown.open .dropdown-menu { display: flex; }
+      .projet-comp, .gallery-wrap { padding-left: 2rem !important; padding-right: 2rem !important; }
+      .gallery-wrap > div:last-child { grid-template-columns: 1fr !important; }
+      .comp-head { grid-template-columns: 1fr auto; padding: 1rem; }
+      .comp-meta { grid-column: 1; grid-row: 2; }
+      .comp-chevron { grid-column: 2; grid-row: 1 / span 2; }
+      .comp-body-inner { padding: 0 1rem; }
+      .ac-list { padding-left: 0; }
+      .ac-item { grid-template-columns: auto 1fr; }
+      .ac-item .ac-txt { grid-column: 1 / -1; margin: -0.1rem 0 0.4rem; }
+      footer { flex-direction: column; gap: 0.6rem; }
     }
   </style>
 </head>
@@ -582,16 +724,39 @@
     <div class="nav-left">
       <span class="nav-logo" onclick="showPage('accueil')">PORT<span>FOLIO</span></span>
     </div>
-    <ul>
-      <li><a onclick="showPage('accueil')">Accueil</a></li>
-      <li><a onclick="showPage('accueil', 'projets-section')">Projets</a></li>
-      <li><a onclick="showPage('accueil', 'parcours-section')">Parcours</a></li>
-      <li><a onclick="showPage('accueil', 'competences-section')">Compétences</a></li>
-      <li><a onclick="showPage('accueil', 'contact-section')">Contact</a></li>
+    <ul id="nav-menu">
+      <li><a onclick="navGo('accueil')">Accueil</a></li>
+      <li class="dropdown">
+        <a onclick="dropdownClick(event, this, 'projets-section')">Projets</a>
+        <ul class="dropdown-menu">
+          <li><a onclick="navGo('projet-thermometre')"><span class="dd-dot"></span>Thermomètre de bain</a></li>
+          <li><a onclick="navGo('projet-kart')"><span class="dd-dot"></span>Kart électrique</a></li>
+          <li><a onclick="navGo('projet-autonome')"><span class="dd-dot"></span>Projet autonome</a></li>
+          <li class="dd-sep"></li>
+          <li><a onclick="navGo('accueil', 'projets-section')">Tous les projets</a></li>
+        </ul>
+      </li>
+      <li><a onclick="navGo('accueil', 'parcours-section')">Parcours</a></li>
+      <li class="dropdown">
+        <a onclick="dropdownClick(event, this, 'competences-section')">Compétences</a>
+        <ul class="dropdown-menu">
+          <li><a onclick="goToComp('concevoir')"><span class="dd-dot" style="--dot:#e60000"></span>Concevoir</a></li>
+          <li><a onclick="goToComp('verifier')"><span class="dd-dot" style="--dot:#ff8c3a"></span>Vérifier</a></li>
+          <li><a onclick="goToComp('maintenir')"><span class="dd-dot" style="--dot:#f2c200"></span>Maintenir</a></li>
+          <li><a onclick="goToComp('implanter')"><span class="dd-dot" style="--dot:#00b050"></span>Implanter</a></li>
+          <li><a onclick="goToComp('manager')"><span class="dd-dot" style="--dot:#d966c8"></span>Manager</a></li>
+          <li class="dd-sep"></li>
+          <li><a onclick="navGo('accueil', 'outils')">Outils &amp; logiciels</a></li>
+        </ul>
+      </li>
+      <li><a onclick="navGo('accueil', 'contact-section')">Contact</a></li>
     </ul>
-    <div class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
-      <button class="theme-toggle-btn active" id="btn-dark" title="Thème sombre">🌙</button>
-      <button class="theme-toggle-btn" id="btn-light" title="Thème clair">☀️</button>
+    <div class="nav-right">
+      <div class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
+        <button class="theme-toggle-btn active" id="btn-dark" title="Thème sombre">🌙</button>
+        <button class="theme-toggle-btn" id="btn-light" title="Thème clair">☀️</button>
+      </div>
+      <button class="burger" aria-label="Ouvrir le menu" onclick="toggleMenu()"><span></span></button>
     </div>
   </nav>
 
@@ -695,37 +860,127 @@
 
     <!-- ══════════ COMPÉTENCES ══════════ -->
     <section id="competences-section">
-      <div class="section-title">// Compétences</div>
+      <div class="section-title">// Compétences · BUT GEII</div>
       <h2>Mes Compétences</h2>
 
       <div class="competences-layout">
 
-        <!-- Colonne gauche : barres de progression -->
-        <div class="skills-list">
-          <div class="skill-item">
-            <div class="skill-header"><span>Concevoir</span><span class="skill-pct">90%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+
+        <!-- Référentiel BUT GEII — parcours ESE -->
+        <div class="comp-intro">
+          <p>Référentiel du <strong>BUT GEII</strong>, parcours <strong>ESE</strong> (Électronique et Systèmes Embarqués). Cliquez sur une compétence pour voir ses sous-compétences et ses apprentissages critiques (AC).</p>
+          <div class="comp-legend">
+            <span class="ac-year y1">BUT1</span><span class="ac-year y2">BUT2</span><span class="ac-year y3">BUT3</span>
+            <button class="comp-toggle-all" onclick="toggleAllComp(this)">Tout déplier</button>
           </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Vérifier</span><span class="skill-pct">80%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" id="comp-concevoir" style="--comp:#e60000">
+            <button class="comp-head" aria-expanded="false" onclick="toggleComp(this.parentElement)">
+              <span class="comp-name">Concevoir</span>
+              <span class="comp-meta">4 sous-compétences · 8 AC</span>
+              <span class="comp-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="comp-body"><div class="comp-body-inner">
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">C.1</span><span class="comp-sub-txt">J&#x27;identifie les fonctions demandées à la lecture du cahier des charges (architecture fonctionnelle, sans solution technique)</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC11.01</span><span class="ac-txt">Produire une analyse fonctionnelle d&#x27;un système simple</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">C.2</span><span class="comp-sub-txt">Je propose une solution technique pour répondre à une fonction</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC21.01</span><span class="ac-txt">Proposer des solutions techniques liées à l&#x27;analyse fonctionnelle</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">C.3</span><span class="comp-sub-txt">J&#x27;affine une solution technique en m&#x27;appuyant sur un maquettage numérique et/ou matériel</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC11.02</span><span class="ac-txt">Réaliser un prototype pour des solutions techniques matériel et/ou logiciel</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC21.02</span><span class="ac-txt">Dérisquer les solutions techniques retenues</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC31.02</span><span class="ac-txt">Prouver la pertinence de ses choix technologiques</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">C.4</span><span class="comp-sub-txt">Je rédige un dossier de conception et de fabrication</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC11.03</span><span class="ac-txt">Rédiger un dossier de fabrication à partir d&#x27;un dossier de conception</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC31.01</span><span class="ac-txt">Contribuer à la rédaction d&#x27;un cahier des charges</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC31.03</span><span class="ac-txt">Rédiger un dossier de conception</span></li></ul>
+              </div>
+              <div class="comp-projets"><span class="comp-projets-label">Mis en œuvre dans :</span><button class="comp-proj" onclick="showPage('projet-thermometre')">Thermomètre de bain</button></div>
+            </div></div>
           </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>Maintenir</span><span class="skill-pct">70%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+          <div class="comp-card" id="comp-verifier" style="--comp:#ff8c3a">
+            <button class="comp-head" aria-expanded="false" onclick="toggleComp(this.parentElement)">
+              <span class="comp-name">Vérifier</span>
+              <span class="comp-meta">2 sous-compétences · 8 AC</span>
+              <span class="comp-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="comp-body"><div class="comp-body-inner">
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">V.1</span><span class="comp-sub-txt">J&#x27;applique, j&#x27;élabore, je rédige une procédure d&#x27;essais</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC12.01</span><span class="ac-txt">Appliquer une procédure d&#x27;essais</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC22.01</span><span class="ac-txt">Identifier les tests et mesures à mettre en place pour valider le fonctionnement d&#x27;un système</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC22.02</span><span class="ac-txt">Certifier le fonctionnement d&#x27;un nouvel équipement industriel</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC32.03</span><span class="ac-txt">Produire une procédure d&#x27;essais pour valider la conformité d&#x27;un système</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">V.2</span><span class="comp-sub-txt">J&#x27;identifie, je corrige les non-conformités d&#x27;un prototype</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC12.02</span><span class="ac-txt">Identifier une non-conformité</span></li><li class="ac-item" data-year="1"><span class="ac-year y1">BUT1</span><span class="ac-code">AC12.03</span><span class="ac-txt">Décrire une non-conformité</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC32.01</span><span class="ac-txt">Évaluer la cause racine d&#x27;une non-conformité</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC32.02</span><span class="ac-txt">Proposer une solution corrective à une non-conformité</span></li></ul>
+              </div>
+              <div class="comp-projets"><span class="comp-projets-label">Mis en œuvre dans :</span><button class="comp-proj" onclick="showPage('projet-thermometre')">Thermomètre de bain</button></div>
+            </div></div>
           </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>À remplacer</span><span class="skill-pct">65%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+          <div class="comp-card" id="comp-maintenir" style="--comp:#f2c200">
+            <button class="comp-head" aria-expanded="false" onclick="toggleComp(this.parentElement)">
+              <span class="comp-name">Maintenir</span>
+              <span class="comp-meta">2 sous-compétences · 8 AC</span>
+              <span class="comp-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="comp-body"><div class="comp-body-inner">
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">M.1</span><span class="comp-sub-txt">J&#x27;applique une opération de maintenance (préventive, corrective, améliorative) à un système</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC23.01</span><span class="ac-txt">Exécuter l&#x27;entretien et le contrôle d&#x27;un système en respectant une procédure</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC23.02</span><span class="ac-txt">Exécuter une opération de maintenance (corrective, préventive, améliorative)</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC23.03</span><span class="ac-txt">Diagnostiquer un dysfonctionnement dans un système</span></li><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC23.04</span><span class="ac-txt">Identifier la cause racine du dysfonctionnement</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC33.02</span><span class="ac-txt">Évaluer les coûts d&#x27;indisponibilité et de maintenance d&#x27;un système</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC33.03</span><span class="ac-txt">Proposer un appui technique aux différents acteurs à l&#x27;échelle nationale et internationale</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">M.2</span><span class="comp-sub-txt">Je rédige la procédure de maintenance (préventive, corrective, améliorative) d&#x27;un système</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC33.01</span><span class="ac-txt">Proposer une solution de maintenance</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC33.03</span><span class="ac-txt">Produire une procédure de maintenance</span></li></ul>
+              </div>
+              
+            </div></div>
           </div>
-          <div class="skill-item">
-            <div class="skill-header"><span>À remplacer</span><span class="skill-pct">85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          <div class="comp-card" id="comp-implanter" style="--comp:#00b050">
+            <button class="comp-head" aria-expanded="false" onclick="toggleComp(this.parentElement)">
+              <span class="comp-name">Implanter<span class="comp-parcours">Parcours ESE</span></span>
+              <span class="comp-meta">2 sous-compétences · 5 AC</span>
+              <span class="comp-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="comp-body"><div class="comp-body-inner">
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">I.3.1</span><span class="comp-sub-txt">J&#x27;exécute la fabrication, l&#x27;installation, la mise en service d&#x27;un système</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC24.01ESE</span><span class="ac-txt">Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC34.01ESE</span><span class="ac-txt">Produire une procédure d&#x27;installation et de mise en service d&#x27;un système</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC34.02ESE</span><span class="ac-txt">Exécuter la mise en service d&#x27;un système en respectant la procédure</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">I.3.2</span><span class="comp-sub-txt">Je prouve la conformité du système</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="2"><span class="ac-year y2">BUT2</span><span class="ac-code">AC24.02ESE</span><span class="ac-txt">Évaluer la conformité du système</span></li><li class="ac-item" data-year="3"><span class="ac-year y3">BUT3</span><span class="ac-code">AC34.03ESE</span><span class="ac-txt">Produire le dossier de conformité du système en gérant le versionnage</span></li></ul>
+              </div>
+              
+            </div></div>
+          </div>
+          <div class="comp-card" id="comp-manager" style="--comp:#d966c8">
+            <button class="comp-head" aria-expanded="false" onclick="toggleComp(this.parentElement)">
+              <span class="comp-name">Manager</span>
+              <span class="comp-meta">3 sous-compétences · 1 AC</span>
+              <span class="comp-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="comp-body"><div class="comp-body-inner">
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">G.1</span><span class="comp-sub-txt">Je rédige et archive différents documents professionnels (e-mails, supports de présentation, comptes rendus, rapports…) établis dans différentes langues (français, anglais, espagnol, chinois, etc.)</span></div>
+                <ul class="ac-list"><li class="ac-item" data-year="0"><span class="ac-year yce">Critère</span><span class="ac-code">CE1.02</span><span class="ac-txt">En produisant l&#x27;ensemble des documents nécessaires pour le client et les différents prestataires</span></li></ul>
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">G.2</span><span class="comp-sub-txt">J&#x27;effectue des tâches administratives (passer des commandes, demander un devis, gérer un budget…)</span></div>
+                
+              </div>
+              <div class="comp-sub">
+                <div class="comp-sub-head"><span class="comp-sub-id">G.3</span><span class="comp-sub-txt">Je privilégie une démarche éthique pour répondre aux enjeux économiques, réglementaires et environnementaux de la société</span></div>
+                
+              </div>
+              
+            </div></div>
           </div>
         </div>
 
         <!-- Colonne droite : grille d'outils avec filtres et nouvelles images -->
-        <div class="tools-panel">
+        <div class="tools-panel" id="outils">
           <div class="tools-panel-title">// Outils &amp; Logiciels</div>
 
           <div class="tools-filters">
@@ -844,7 +1099,6 @@
         </form>
       </div>
     </section>
-     </div>
     <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
   </div>
 
@@ -905,7 +1159,7 @@
         </div>
       </div>
        <!-- Galerie du projet -->
-      <div style="padding: 0 8rem 4rem; background: var(--bg);">
+      <div class="gallery-wrap" style="padding: 0 8rem 4rem; background: var(--bg);">
         <div style="font-family:'Orbitron',monospace; font-size:0.65rem; letter-spacing:5px; color:var(--rouge-vif); text-transform:uppercase; margin-bottom:1rem;">// Galerie</div>
         <div style="font-family:'Orbitron',monospace; font-size:1.2rem; font-weight:700; text-transform:uppercase; color:var(--text); margin-bottom:2rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border);">Documents &amp; Visuels</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
@@ -936,9 +1190,8 @@
       <div id="lightbox" onclick="closeLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center; cursor:zoom-out;">
         <img id="lightbox-img" style="max-width:90vw; max-height:90vh; border:2px solid var(--rouge); box-shadow:0 0 60px var(--rouge-glow);"/>
       </div>
-      
-      </div>
-      <div style="display:flex; gap:20px; margin:40px 0; flex-wrap:wrap;">
+
+      <div class="projet-comp"><div style="display:flex; gap:20px; flex-wrap:wrap;">
         <div style="flex:1; min-width:280px; border:3px solid red; padding:20px; border-radius:8px;">
           <h3 style="color:red; margin-bottom:10px;">Concevoir</h3>
           <p>Lors de ce projet, j’ai appris à concevoir une carte électronique avec des capteurs, des AOP (amplificateurs opérationnels) et des portes logiques. Dans ce projet, les portes logiques et les AOP servent à créer des seuils permettant l’allumage des LED.</p>
@@ -947,9 +1200,8 @@
           <h3 style="color:green; margin-bottom:10px;">Vérifier</h3>
           <p>Dans ce projet, j’ai appris à vérifier le fonctionnement des AOP et des portes logiques à travers des simulations sur ISIS. J’ai également appris à vérifier le fonctionnement et la continuité des pistes à l’aide d’un multimètre.</p>
         </div>
-      </div>
+      </div></div>
     </div>
-  </div>
     <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
   </div>
 
@@ -1081,6 +1333,66 @@
         const x = e.pageX - tl.offsetLeft;
         tl.scrollLeft = scrollLeft - (x - startX) * 1.5;
       });
+    }
+
+    // ── Navigation / menu déroulant ──
+    const nav = document.querySelector('nav');
+    const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+    function closeMenus() {
+      nav.classList.remove('menu-open');
+      document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    }
+    function toggleMenu() { nav.classList.toggle('menu-open'); }
+    nav.addEventListener('mouseleave', () => nav.classList.remove('dd-off'));
+    function navGo(page, section) { closeMenus(); nav.classList.add('dd-off'); if (document.activeElement) document.activeElement.blur(); showPage(page, section); }
+    function dropdownClick(ev, link, section) {
+      const dd = link.parentElement;
+      // Sur mobile / tactile : le 1er appui ouvre le sous-menu, le 2e va à la section
+      if (isMobile() || (matchMedia('(hover: none)').matches && !dd.classList.contains('open'))) {
+        if (!dd.classList.contains('open')) {
+          document.querySelectorAll('.dropdown.open').forEach(d => d !== dd && d.classList.remove('open'));
+          dd.classList.add('open');
+          return;
+        }
+      }
+      navGo('accueil', section);
+    }
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) closeMenus(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenus(); closeLightbox(); } });
+
+    // ── Compétences (accordéon) ──
+    function toggleComp(card, force) {
+      const open = force !== undefined ? force : !card.classList.contains('open');
+      card.classList.toggle('open', open);
+      card.querySelector('.comp-head').setAttribute('aria-expanded', open);
+    }
+    function toggleAllComp(btn) {
+      const cards = document.querySelectorAll('.comp-card');
+      const openAll = [...cards].some(c => !c.classList.contains('open'));
+      cards.forEach(c => toggleComp(c, openAll));
+      btn.textContent = openAll ? 'Tout replier' : 'Tout déplier';
+    }
+    function goToComp(id) {
+      navGo('accueil');
+      setTimeout(() => {
+        const card = document.getElementById('comp-' + id);
+        if (!card) return;
+        toggleComp(card, true);
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+      }, 60);
+    }
+
+    // ── Agrandissement des images de la galerie ──
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+      document.getElementById('lightbox-img').src = src;
+      lb.style.display = 'flex';
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (lb) lb.style.display = 'none';
     }
   </script>
 </body>
